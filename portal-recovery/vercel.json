@@ -1,8 +1,7 @@
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+  "routes": [
+    { "src": "/verify/?", "dest": "/verify/index.html" },
+    { "handle": "filesystem" },
+    { "src": "/(?!api/|verify/)(.*)", "dest": "/index.html" }
   ]
 }
