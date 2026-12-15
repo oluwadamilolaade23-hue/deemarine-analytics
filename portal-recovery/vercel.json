@@ -1,7 +1,19 @@
 {
   "routes": [
-    { "src": "/verify/?", "dest": "/verify/index.html" },
-    { "handle": "filesystem" },
-    { "src": "/(?!api/|verify/)(.*)", "dest": "/index.html" }
+    {
+      "src": "/certificates/?",
+      "dest": "/certificates/index.html"
+    },
+    {
+      "src": "/verify/?",
+      "dest": "/verify/index.html"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(?!api/|verify/|certificates/)(.*)",
+      "dest": "/index.html"
+    }
   ]
 }
