@@ -52,3 +52,41 @@
    finally{button.disabled=false;}
  });
 })();
+
+(() => {
+ const ready=document.getElementById('certificate-ready');
+ if (!ready || ready.hidden) return;
+ const readToken=()=>{try{return localStorage.getItem('bdh_session_token')||'';}catch{return '';}};
+ const token=readToken();
+ if(!/^[a-f0-9]{64}$/.test(token)) return;
+ const endpoint='https://qyhlicrdbegvnswsvoko.supabase.co/functions/v1/bdh-recognition-badges';
+ const ask=(action)=>fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,token:readToken()}),credentials:'omit',cache:'no-store'});
+ ask('status').then(async (r)=>{
+  if(!r.ok || readToken()!==token) return;
+  const award=await r.json();
+  if(award.status!=='available'||typeof award.title!=='string'||readToken()!==token) return;
+  const section=document.createElement('section');section.className='card';section.id='my-recognition-badge';
+  const heading=document.createElement('h2');heading.textContent=award.kind==='ambassador'?'Brand Ambassador Recognition':'Special Recognition Badge';
+  const title=document.createElement('p');title.textContent=award.title;
+  const button=document.createElement('button');button.type='button';button.textContent='Download badge PNG';
+  const status=document.createElement('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  section.append(heading,title,button,status);
+  ready.closest('section').after(section);
+  button.addEventListener('click',async()=>{
+   if(readToken()!==token){status.textContent='Please sign in again and reopen this page.';return;}
+   button.disabled=true;status.textContent='Preparing your badge…';
+   try{
+    const result=await ask('download');
+    if(readToken()!==token) throw Error();
+    if(result.status===401){status.textContent='Please sign in again and reopen this page.';return;}
+    if(!result.ok||!result.headers.get('content-type')?.startsWith('image/png')) throw Error();
+    const url=URL.createObjectURL(await result.blob());
+    if(readToken()!==token){URL.revokeObjectURL(url);throw Error();}
+    const link=document.createElement('a');link.href=url;link.download=award.kind==='ambassador'?'DeeMarine_Brand_Ambassador_Badge.png':'BlueData_Hub_Recognition_Badge.png';
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    status.textContent='Your badge is ready.';
+   }catch{status.textContent='Could not download the badge. Refresh and try again.';}
+   finally{button.disabled=false;}
+  });
+ }).catch(()=>{});
+})();
