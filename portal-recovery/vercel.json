@@ -1,6 +1,10 @@
 {
   "routes": [
     {
+      "src": "/certificates/?",
+      "dest": "/certificates/index.html"
+    },
+    {
       "src": "/mentor-signatures/?",
       "dest": "/mentor-signatures/index.html"
     },
@@ -12,7 +16,7 @@
       "handle": "filesystem"
     },
     {
-      "src": "/(?!api/|verify/|mentor-signatures/)(.*)",
+      "src": "/(?!api/|verify/|mentor-signatures/|certificates/)(.*)",
       "dest": "/index.html"
     }
   ]
