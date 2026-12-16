@@ -5,6 +5,10 @@
       "dest": "/certificates/index.html"
     },
     {
+      "src": "/mentor-signatures/?",
+      "dest": "/mentor-signatures/index.html"
+    },
+    {
       "src": "/verify/?",
       "dest": "/verify/index.html"
     },
@@ -12,7 +16,7 @@
       "handle": "filesystem"
     },
     {
-      "src": "/(?!api/|verify/|certificates/)(.*)",
+      "src": "/(?!api/|verify/|mentor-signatures/|certificates/)(.*)",
       "dest": "/index.html"
     }
   ]
