@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -24,6 +25,7 @@ const subjects = [
   "DMA Institute Training",
   "Partnership Opportunity",
   "DeeMarine Navigator",
+  "DeeMarine Advisory",
   "Other",
 ];
 
@@ -40,7 +42,9 @@ export default function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [selectedSubject, setSelectedSubject] = useState("");
+  const [searchParams] = useSearchParams();
+  const incomingSubject = searchParams.get("subject") || "";
+  const [selectedSubject, setSelectedSubject] = useState(() => subjects.includes(incomingSubject) ? incomingSubject : "");
   const [formData, setFormData] = useState<ContactFormData>({
     full_name: "",
     email: "",

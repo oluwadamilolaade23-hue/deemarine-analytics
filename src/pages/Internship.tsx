@@ -181,7 +181,7 @@ const communityFeatures = [
 ];
 
 const faqs = [
-  { q: "What is the DMA BlueData Hub?", a: "The DMA BlueData Hub is DeeMarine Analytics' collaborative maritime data and innovation ecosystem where aspiring and experienced professionals work on real-world datasets, solve industry challenges, build professional portfolios, and contribute to practical maritime analytics solutions." },
+  { q: "What is the DMA BlueData Hub?", a: "BlueData Hub is DeeMarine Analytics’ project-based fellowship. Fellows apply their skills to maritime data and present a portfolio project with mentor support." },
   { q: "Is this an internship or training programme?", a: "No. The BlueData Hub is a collaborative innovation and applied analytics ecosystem — not a traditional internship or classroom-based training. Members work on real projects with real data, contributing to solutions that impact the maritime industry." },
   { q: "Who can join the BlueData Hub?", a: "The Hub is open to students, graduates, maritime professionals, data analysts, software developers, researchers, cybersecurity professionals, blue economy experts, and organizations including universities, research institutes, shipping companies, and ports." },
   { q: "What tools and technologies will I work with?", a: "Members work with industry-standard tools including Power BI, SQL, Python, Excel, and DeeMarine Navigator, our proprietary maritime analytics platform, along with AI/ML frameworks and specialized maritime data systems." },
@@ -298,10 +298,10 @@ function HeroSection() {
             DMA <span className="text-blue-400">BlueData</span> Hub
           </h1>
           <p className="text-blue-300 text-xl md:text-2xl font-medium">
-            Real Maritime Data. Real Projects. Real Impact.
+            A project-based maritime data fellowship
           </p>
           <p className="text-slate-300 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto">
-            The DMA BlueData Hub is DeeMarine Analytics' collaborative maritime data and innovation ecosystem where aspiring and experienced professionals work on real-world datasets, solve industry challenges, build professional portfolios, and contribute to practical maritime analytics solutions.
+            BlueData Hub is DeeMarine Analytics’ fellowship. Fellows work in teams, apply their analytics skills to maritime datasets, and present a portfolio project with mentor support. Looking for structured classes instead? <Link to="/institute" className="font-semibold text-blue-200 underline">Explore DMA Institute.</Link>
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Badge className="bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 px-4 py-2 text-sm">

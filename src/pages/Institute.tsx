@@ -92,7 +92,7 @@ export default function Institute() {
               </p>
               <div className="flex flex-wrap gap-4">
                 <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">
-                  <Link to="/contact">Register Interest</Link>
+                  <Link to="/institute#training-registration">Register Interest</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="border-blue-400 text-blue-300 hover:bg-blue-500/20 hover:text-white cursor-pointer">
                   <Link to="/contact">Contact DMA Institute</Link>
@@ -116,6 +116,7 @@ export default function Institute() {
           <div className="text-center mb-12">
             <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100 mb-4">Featured Programme</Badge>
             <h2 className="text-slate-900">Certified Maritime Data Analyst Programme</h2>
+            <p className="mt-3 text-sm text-slate-600">ECO Canada training course certification is in progress and has not yet been granted.</p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
@@ -198,7 +199,7 @@ export default function Institute() {
       </section>
 
       {/* Class Registration Form */}
-      <section className="section-padding bg-blue-600 text-white">
+      <section id="training-registration" className="scroll-mt-24 section-padding bg-blue-600 text-white">
         <div className="container-max">
           <div className="text-center mb-10">
             <h2 className="text-white mb-4">Register for a Class</h2>
