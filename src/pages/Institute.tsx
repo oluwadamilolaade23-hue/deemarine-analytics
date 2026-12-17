@@ -25,6 +25,9 @@ import {
 } from "lucide-react";
 import { supabase, supabaseConfig } from "@/lib/supabase";
 
+// Re-enable only after the intake form has been verified end to end.
+const registrationIsOpen = (): boolean => false;
+
 const courses = [
   "Certified Maritime Data Analyst",
   "Maritime Security Data Analytics & Intelligence",
@@ -73,6 +76,7 @@ interface RegistrationFormData {
 }
 
 export default function Institute() {
+  const isOpen = registrationIsOpen();
   return (
     <div>
       {/* Hero */}
@@ -90,9 +94,10 @@ export default function Institute() {
               <p className="text-slate-300 text-lg leading-relaxed">
                 DMA Institute is the training arm of DeeMarine Analytics, designed to equip maritime professionals, graduates, seafarers, port workers, logistics professionals, regulators, and blue economy professionals with practical digital and analytics skills.
               </p>
+              {!isOpen && <p className="text-sm font-semibold text-blue-200">Applications coming soon</p>}
               <div className="flex flex-wrap gap-4">
                 <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">
-                  <Link to="/institute#training-registration">Register Interest</Link>
+                  <Link to="/institute#training-registration">{isOpen ? "Register Interest" : "Application updates"}</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="border-blue-400 text-blue-300 hover:bg-blue-500/20 hover:text-white cursor-pointer">
                   <Link to="/contact">Contact DMA Institute</Link>
@@ -163,7 +168,7 @@ export default function Institute() {
               </ul>
             </div>
             <div className="space-y-6">
-              <h3 className="text-slate-900 font-semibold">Who Can Register</h3>
+              <h3 className="text-slate-900 font-semibold">Who the course is for</h3>
               <div className="flex flex-wrap gap-2">
                 {targetAudience.map((audience) => (
                   <Badge key={audience} variant="secondary" className="bg-slate-100 text-slate-700 hover:bg-slate-100">
@@ -202,18 +207,18 @@ export default function Institute() {
       <section id="training-registration" className="scroll-mt-24 section-padding bg-blue-600 text-white">
         <div className="container-max">
           <div className="text-center mb-10">
-            <h2 className="text-white mb-4">Register for a Class</h2>
+            <h2 className="text-white mb-4">{isOpen ? "Register for a Class" : "Applications coming soon"}</h2>
             <p className="text-blue-100 text-lg max-w-2xl mx-auto">
-              Fill out the form below to register for one of our training programmes. We&apos;ll get back to you with next steps.
+              {isOpen ? "Fill out the form below to register. We’ll get back to you with next steps." : "DMA Institute applications are not open yet. Check back here for the opening date and application link."}
             </p>
           </div>
-          <div className="max-w-2xl mx-auto">
+          {isOpen && <div className="max-w-2xl mx-auto">
             <Card className="border-0 shadow-lg">
               <CardContent className="p-8">
                 <RegistrationForm />
               </CardContent>
             </Card>
-          </div>
+          </div>}
         </div>
       </section>
     </div>
