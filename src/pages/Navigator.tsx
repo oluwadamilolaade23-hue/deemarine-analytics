@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Anchor, ArrowDown, ArrowRight, Clock3, Ship } from "lucide-react";
+import { Anchor, ArrowDown, ArrowRight, Clock3, Leaf, Radio, Ship } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const demoRequest = "/contact?subject=DeeMarine%20Navigator";
@@ -9,6 +9,13 @@ const periods = [
   { label: "Previous sample week", calls: 17, waits: [3.0, 5.1, 3.9] },
 ] as const;
 const berths = ["Berth A", "Berth B", "Berth C"];
+
+const modules = [
+  { name: "GreenPort IQ", detail: "Compare port energy options, including shore power, and their operating trade-offs.", icon: Leaf },
+  { name: "Smart Port IQ", detail: "See where vessels wait and compare turnaround times across berths and reporting periods.", icon: Anchor },
+  { name: "Carbon IQ", detail: "Bring fuel use and estimated emissions into one view for tracking and reporting.", icon: Ship },
+  { name: "Blue Analytics IQ", detail: "Follow maritime developments and identify signals that matter to your operations.", icon: Radio },
+];
 
 export default function Navigator() {
   const [period, setPeriod] = useState<0 | 1>(0);
@@ -37,6 +44,22 @@ export default function Navigator() {
             <p className="mt-2 text-xl font-semibold text-white">Which berth should we investigate first?</p>
             <p className="mt-3 text-sm leading-relaxed text-slate-200">Start with one terminal and one decision. A walkthrough can show how your team could use its own approved records.</p>
           </aside>
+        </div>
+      </section>
+
+      <section className="section-padding bg-white" aria-labelledby="navigator-iqs">
+        <div className="container-max">
+          <h2 id="navigator-iqs" className="mb-3 text-slate-900">Four IQs, one Navigator</h2>
+          <p className="mb-7 max-w-2xl text-slate-600">Explore what each IQ is designed to help you do. The interactive preview below shows Smart Port IQ only.</p>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {modules.map((module) => (
+              <li key={module.name} className="rounded-xl border border-blue-100 bg-slate-50 p-5">
+                <module.icon className="mb-4 h-6 w-6 text-blue-700" aria-hidden="true" />
+                <h3 className="text-lg font-semibold text-slate-900">{module.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{module.detail}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
