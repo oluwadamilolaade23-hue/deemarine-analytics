@@ -3,27 +3,28 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, LogIn, ChevronDown } from "lucide-react";
 
 const navigation = [
-  { name: "About DeeMarine", items: [
+  { name: "For Port & Fleet Teams", items: [
+    { name: "DeeMarine Navigator", href: "/navigator" },
+    { name: "DeeMarine Advisory (Consulting)", href: "/services" },
+    { name: "Projects", href: "/projects" },
+  ] },
+  { name: "For Maritime Professionals", items: [
+    { name: "DMA Institute (Training)", href: "/institute" },
+    { name: "BlueData Hub (Fellowship)", href: "/dma-bluedata-hub" },
+    { name: "Practice Analytics", href: "/practice-analytics" },
+    { name: "Community", href: "/community" },
+  ] },
+  { name: "Resources", items: [
+    { name: "Maritime Intelligence", href: "/maritime-intelligence" },
+    { name: "Blog & Insights", href: "/blog" },
     { name: "About Us", href: "/about" },
     { name: "Awards & Recognition", href: "/awards" },
     { name: "Partnerships", href: "/partnerships" },
     { name: "Contact", href: "/contact" },
-  ] },
-  { name: "Solutions & Projects", items: [
-    { name: "Services", href: "/services" },
-    { name: "Projects", href: "/projects" },
-    { name: "Maritime Intelligence", href: "/maritime-intelligence" },
-  ] },
-  { name: "Learning & Community", items: [
-    { name: "DMA Institute", href: "/institute" },
-    { name: "Practice Analytics", href: "/practice-analytics" },
-    { name: "DMA BlueData Hub", href: "/dma-bluedata-hub" },
-    { name: "Community", href: "/community" },
-    { name: "Blog & Insights", href: "/blog" },
   ] },
 ];
 
@@ -51,7 +52,7 @@ export function Header() {
                   {group.name}<ChevronDown className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-60">
+              <DropdownMenuContent align="start" className="w-64">
                 {group.items.map((item) => (
                   <DropdownMenuItem key={item.href} asChild>
                     <Link to={item.href} aria-current={location.pathname === item.href ? "page" : undefined} className={location.pathname === item.href ? "text-blue-600 bg-blue-50" : ""}>{item.name}</Link>
@@ -75,7 +76,8 @@ export function Header() {
               <span className="sr-only">Toggle menu</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-80 overflow-y-auto">
+          <SheetContent side="right" className="w-80 max-w-[calc(100vw-1rem)] overflow-y-auto">
+            <SheetTitle className="sr-only">DeeMarine navigation</SheetTitle>
             <div className="flex flex-col gap-1 mt-8">
               <nav aria-label="Mobile navigation">
                 <Accordion type="single" collapsible defaultValue={navigation.find((group) => group.items.some((item) => item.href === location.pathname))?.name}>

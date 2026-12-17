@@ -3,9 +3,10 @@ import { Mail, Phone, MapPin } from "lucide-react";
 
 const quickLinks = [
   { name: "About Us", href: "/about" },
-  { name: "Services", href: "/services" },
+  { name: "DeeMarine Navigator", href: "/navigator" },
+  { name: "DeeMarine Advisory (Consulting)", href: "/services" },
   { name: "DMA Institute", href: "/institute" },
-  { name: "DMA BlueData Hub", href: "/dma-bluedata-hub" },
+  { name: "BlueData Hub (Fellowship)", href: "/dma-bluedata-hub" },
   { name: "Projects", href: "/projects" },
   { name: "Contact", href: "/contact" },
 ];
@@ -15,6 +16,7 @@ const moreLinks = [
   { name: "Partnerships", href: "/partnerships" },
   { name: "Community", href: "/community" },
   { name: "Blog & Insights", href: "/blog" },
+  { name: "Maritime Intelligence", href: "/maritime-intelligence" },
 ];
 
 export function Footer() {

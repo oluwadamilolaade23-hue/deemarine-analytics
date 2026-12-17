@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import Index from "@/pages/Index";
 import About from "@/pages/About";
 import Services from "@/pages/Services";
+import Navigator from "@/pages/Navigator";
 import Institute from "@/pages/Institute";
 import Projects from "@/pages/Projects";
 import Awards from "@/pages/Awards";
@@ -163,6 +164,7 @@ function App() {
                   <Route path="/" element={<Index />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/services" element={<Services />} />
+                  <Route path="/navigator" element={<Navigator />} />
                   <Route path="/practice-analytics" element={<Suspense fallback={<div className="p-12 text-center" role="status">Loading Practice Analytics…</div>}><PracticeAnalytics /></Suspense>} />
                   <Route path="/institute" element={<Institute />} />
                   <Route path="/dma-bluedata-hub" element={<Internship />} />

@@ -8,7 +8,6 @@ import {
   Anchor,
   Shield,
   AlertTriangle,
-  TrendingUp,
   CheckCircle,
 } from "lucide-react";
 
@@ -90,9 +89,9 @@ export default function Services() {
       <section className="section-padding bg-[#0f2744] text-white">
         <div className="container-max">
           <div className="max-w-3xl">
-            <h1 className="text-white mb-6">Our Services</h1>
+            <h1 className="text-white mb-6">DeeMarine Advisory</h1>
             <p className="text-slate-300 text-xl leading-relaxed">
-              Comprehensive maritime data analytics and digital innovation services designed to transform how maritime organizations operate and make decisions.
+              Project-based maritime analytics consulting for port and fleet teams. Start with one question, such as where vessels spend time waiting, and get an analysis and practical recommendations.
             </p>
           </div>
         </div>
@@ -129,36 +128,11 @@ export default function Services() {
         </div>
       </section>
 
-      {/* DeeMarine Navigator */}
-      <section className="section-padding bg-slate-50">
-        <div className="container-max">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-100 rounded-full">
-                <TrendingUp className="h-4 w-4 text-blue-600" />
-                <span className="text-blue-700 text-sm font-medium">Digital Product</span>
-              </div>
-              <h2 className="text-slate-900">DeeMarine Navigator</h2>
-              <p className="text-slate-600 text-lg leading-relaxed">
-                DeeMarine Navigator is DeeMarine Analytics' maritime intelligence platform designed to help companies connect operational data and generate dashboards for fleet, port, fuel, emissions, maintenance, safety, and executive reporting.
-              </p>
-              <ul className="space-y-3">
-                {["Fleet Performance & Planned & Preventive Maintenance", "Port Operations & Logistics Analytics", "Fuel & Energy Consumption and Carbon Emissions", "Maritime Cybersecurity", "Safety Performance", "Executive Reporting"].map((item) => (
-                  <li key={item} className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-blue-600 rounded-full" />
-                    <span className="text-slate-700">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="bg-white rounded-2xl shadow-lg p-8 border border-slate-200">
-              <img
-                src="https://mgx-backend-cdn.metadl.com/generate/images/1323837/2026-06-29/rp5sduycaimq/services-maritime-analytics.png"
-                alt="DeeMarine Navigator maritime intelligence platform"
-                className="rounded-xl w-full object-cover aspect-video"
-              />
-            </div>
-          </div>
+      <section className="bg-slate-50 py-10 px-4">
+        <div className="container-max rounded-2xl border border-blue-100 bg-white p-6 sm:p-8">
+          <h2 className="text-xl font-bold text-slate-900">Need to track the same metrics every month?</h2>
+          <p className="mt-2 mb-4 text-slate-600">Navigator is our software for ongoing monitoring. Advisory is project-based consulting scoped to your question.</p>
+          <Link to="/navigator" className="font-semibold text-blue-700 underline">Explore DeeMarine Navigator</Link>
         </div>
       </section>
 
@@ -170,7 +144,7 @@ export default function Services() {
             Let's discuss how our services can help your organization make better data-driven maritime decisions.
           </p>
           <Button asChild size="lg" className="bg-white text-blue-700 hover:bg-blue-50 cursor-pointer">
-            <Link to="/contact">Contact Us</Link>
+            <Link to="/contact?subject=DeeMarine%20Advisory">Discuss your project</Link>
           </Button>
         </div>
       </section>
