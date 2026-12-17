@@ -128,6 +128,14 @@ export default function Services() {
         </div>
       </section>
 
+      <section className="bg-white px-4 pb-10" aria-labelledby="fleet-example">
+        <div className="container-max rounded-2xl border border-blue-100 bg-blue-50 p-6 sm:p-8">
+          <p className="mb-2 text-sm font-semibold text-blue-700">Illustrative consulting engagement</p>
+          <h2 id="fleet-example" className="text-xl font-bold text-slate-900">Which equipment is driving repeat downtime?</h2>
+          <p className="mt-2 max-w-3xl text-slate-700">We could review a fleet’s maintenance history, isolate repeat failures or gaps in the records, and deliver a dashboard and a shortlist of priorities for the maintenance team.</p>
+        </div>
+      </section>
+
       <section className="bg-slate-50 py-10 px-4">
         <div className="container-max rounded-2xl border border-blue-100 bg-white p-6 sm:p-8">
           <h2 className="text-xl font-bold text-slate-900">Need to track the same metrics every month?</h2>
