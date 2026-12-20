@@ -90,3 +90,69 @@
   });
  }).catch(()=>{});
 })();
+
+(() => {
+  const ready = document.getElementById('certificate-ready');
+  if (!ready || ready.hidden) return;
+  const token = () => {
+    try { return localStorage.getItem('bdh_session_token') || ''; } catch { return ''; }
+  };
+  const openedWith = token();
+  if (!/^[a-f0-9]{64}$/.test(openedWith)) return;
+  const endpoint = 'https://qyhlicrdbegvnswsvoko.supabase.co/functions/v1/bdh-signed-transcripts';
+  const request = (action) => fetch(endpoint, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action, token: openedWith }), credentials: 'omit', cache: 'no-store',
+  });
+  request('status').then(async (response) => {
+    if (!response.ok || token() !== openedWith) return;
+    const result = await response.json();
+    if (result.status !== 'available' || token() !== openedWith) return;
+    const section = document.createElement('section');
+    section.className = 'card';
+    section.id = 'my-transcript';
+    const title = document.createElement('h2');
+    title.textContent = 'Program Transcript';
+    const description = document.createElement('p');
+    description.textContent = 'Download your mentor-signed BlueData Hub Cohort 1 transcript.';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Download transcript PDF';
+    const status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    section.append(title, description, button, status);
+    ready.closest('section').after(section);
+    button.addEventListener('click', async () => {
+      if (token() !== openedWith) {
+        status.textContent = 'Please sign in again and reopen this page.';
+        return;
+      }
+      button.disabled = true;
+      status.textContent = 'Preparing your transcript…';
+      try {
+        const pdf = await request('download');
+        if ([401, 403].includes(pdf.status) || token() !== openedWith) {
+          status.textContent = 'Please sign in again and reopen this page.';
+          return;
+        }
+        if (!pdf.ok || !pdf.headers.get('content-type')?.startsWith('application/pdf')) throw Error();
+        const blob = await pdf.blob();
+        if (token() !== openedWith) throw Error();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'BlueData_Hub_Transcript.pdf';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        status.textContent = 'Your transcript is ready.';
+      } catch {
+        status.textContent = 'Could not download the transcript. Refresh and try again.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }).catch(() => {});
+})();
