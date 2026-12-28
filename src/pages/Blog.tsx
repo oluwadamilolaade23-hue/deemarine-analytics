@@ -4,9 +4,9 @@ import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Download, ExternalLink, 
 
 const slug = "/blog/transforming-raw-operational-data-into-active-reliability";
 const photos = {
-  control: "https://unsplash.com/photos/nuMOBM0qtv4/download?force=true&w=1800",
-  engine: "https://unsplash.com/photos/nuMOBM0qtv4/download?force=true&w=1400",
-  machinery: "https://unsplash.com/photos/JKTTnxWhNeg/download?force=true&w=1400",
+  control: "/knowledge-insights/reliability-main-engine.jpg",
+  engine: "/knowledge-insights/reliability-main-engine.jpg",
+  machinery: "/knowledge-insights/reliability-compressor.jpg",
 };
 
 const paragraphs = [
@@ -26,7 +26,7 @@ const paragraphs = [
 
 function Photo({ src, alt, credit, link }: {src: string; alt: string; credit: string; link: string}) {
   return <figure className="my-10 overflow-hidden rounded-2xl bg-slate-100 print:break-inside-avoid">
-    <img src={src} alt={alt} loading="lazy" className="h-72 w-full object-cover md:h-[390px]" />
+    <img src={src} alt={alt} loading="lazy" className="h-auto max-h-[480px] w-full object-contain" />
     <figcaption className="px-4 py-2 text-xs text-slate-500">Documentary photograph: <a className="underline hover:text-blue-700" href={link} target="_blank" rel="noopener noreferrer">{credit} / Unsplash</a>. Illustrative only; not a portrait of the author.</figcaption>
   </figure>;
 }
@@ -51,7 +51,7 @@ function Article() {
             <button onClick={() => navigator.clipboard?.writeText(window.location.href)} className="rounded-lg border border-white/40 px-5 py-3 font-semibold text-white hover:bg-white/10">Copy article link</button>
           </div>
         </div>
-        <img className="h-72 w-full rounded-2xl object-cover shadow-2xl md:h-[430px]" src={photos.control} alt="Photograph of marine engine-room equipment" />
+        <figure><img className="h-auto w-full rounded-2xl object-cover shadow-2xl" src={photos.control} alt="Documentary photograph of a vessel’s main engine and pipework" /><figcaption className="mt-3 text-xs text-slate-300">Photograph: <a href="https://unsplash.com/photos/a-row-of-pipes-lined-up-in-a-factory-nuMOBM0qtv4" className="underline" target="_blank" rel="noopener noreferrer">iSawRed / Unsplash</a>. Illustrative marine engineering setting.</figcaption></figure>
       </div>
     </header>
     <div className="container-max grid gap-12 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_260px] lg:py-20">
