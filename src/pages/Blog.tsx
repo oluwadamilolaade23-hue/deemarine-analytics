@@ -1,3 +1,4 @@
+import SaferSeasArticle, { saferSeasSlug, saferSeasPhoto, saferSeasPortrait } from "./SaferSeasArticle";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Download, ExternalLink, Ship, Wrench } from "lucide-react";
 
@@ -103,6 +104,7 @@ function Article() {
 
 export default function Blog() {
   const { pathname } = useLocation();
+  if (pathname === saferSeasSlug || pathname === saferSeasSlug + "/") return <SaferSeasArticle/>;
   if (pathname === slug || pathname === slug + "/") return <Article/>;
   return <div className="bg-white">
     <section className="bg-[#0b2039] px-5 py-20 text-white"><div className="container-max">
@@ -119,6 +121,17 @@ export default function Blog() {
           <h3 className="text-2xl font-bold leading-snug text-slate-900 group-hover:text-blue-800 md:text-3xl">Transforming Raw Operational Data Into Active Reliability</h3>
           <div className="mt-4 flex items-center gap-3"><img src="/uchenna-avatar-verified.jpg" alt="" className="h-12 w-12 rounded-full object-cover" /><p className="text-sm font-semibold text-slate-700">Chief Engineer Uchenna Godwin Ogbonnaya Menestrel</p></div>
           <p className="mt-5 leading-7 text-slate-600">From operational data to engineering action: a shipboard perspective on machinery trends, maintenance planning, and communication between vessel and shore teams.</p>
+          <span className="mt-7 inline-flex items-center gap-2 font-semibold text-blue-700">Read expert insight <ArrowRight size={18}/></span>
+        </div>
+      </Link>
+      <div className="mb-5 mt-12 flex items-center gap-3"><BookOpen className="text-cyan-700"/><h2 className="text-2xl font-bold text-slate-900">Latest Expert Insight</h2></div>
+      <Link to={saferSeasSlug} className="group grid overflow-hidden rounded-2xl border border-slate-200 shadow-sm transition hover:shadow-xl md:grid-cols-[1.05fr_1fr]">
+        <img src={saferSeasPhoto} alt="Documentary photograph of a cargo vessel underway" className="h-72 w-full object-cover md:h-full md:min-h-[380px]"/>
+        <div className="flex flex-col justify-center p-8 md:p-11">
+          <p className="mb-5 text-xs font-bold uppercase tracking-widest text-cyan-700">Maritime Safety &amp; Risk Analytics</p>
+          <h3 className="text-2xl font-bold leading-snug text-slate-900 group-hover:text-blue-800 md:text-3xl">From Data to Safer Seas: The ABC of Marine Accident Investigation</h3>
+          <div className="mt-4 flex items-center gap-3"><img src={saferSeasPortrait} alt="" className="h-12 w-12 rounded-full object-cover"/><p className="text-sm font-semibold text-slate-700">Engr. Tochukwu Obasi</p></div>
+          <p className="mt-5 leading-7 text-slate-600">How reliable evidence, analytical thinking and maritime expertise can turn accident investigation into lasting safety improvements.</p>
           <span className="mt-7 inline-flex items-center gap-2 font-semibold text-blue-700">Read expert insight <ArrowRight size={18}/></span>
         </div>
       </Link>
