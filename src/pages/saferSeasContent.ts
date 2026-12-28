@@ -1,0 +1,19 @@
+export const saferSeasContent = [
+  "From Data to Safer Seas: The ABC of Marine Accident Investigation",
+  "How reliable evidence, analytical thinking and maritime expertise can turn accident investigation into lasting safety improvements.",
+  "When a marine accident occurs, the question should not stop at what went wrong. Investigators must also ask why the safeguards in place did not prevent the event, what conditions contributed to it, and what can be done to prevent a recurrence.",
+  "The purpose of a marine safety investigation is to learn from the event and reduce future risk, rather than determine blame or legal liability. This principle is central to the International Maritime Organization’s (IMO) Casualty Investigation Code.",
+  "As shipping becomes more digital, investigators have access to increasingly rich operational records. Yet more data does not automatically produce a better investigation. The quality of the evidence, how it is interpreted and how findings are acted upon matter just as much. A useful way to explain the process is through a simple ABC framework: Acquire, Build and Conclude.",
+  "A: Acquire reliable evidence",
+  "Collect, preserve and validate relevant information from navigational equipment, machinery systems, witness accounts, weather records and organisational documents. Check timestamps, identify missing or conflicting records, and preserve original evidence with appropriate access controls. The credibility of an investigation begins with the integrity of its evidence.",
+  "B: Build an evidence-based understanding",
+  "Bring separate records together to reconstruct the sequence of events and examine how protective measures performed. Event reconstruction, trend analysis and barrier analysis help investigators consider immediate events alongside contributing human, technical and organisational conditions. Patterns may indicate what deserves further examination, but they do not establish causation by themselves.",
+  "C: Conclude with measurable safety actions",
+  "Translate supported findings into practical safety recommendations. Where appropriate, organisations should assign responsibility, implement corrective measures and monitor indicators that show whether the underlying risk has reduced. Completing an action is different from demonstrating that the action is effective.",
+  "Putting the ABC framework into practice",
+  "Consider a hypothetical collision in restricted visibility. Automatic Identification System (AIS) and radar information may help reconstruct vessel movements, while Voyage Data Recorder (VDR) records may capture relevant bridge communications, equipment information and aspects of vessel control. Weather data can provide environmental context, while work and rest records may help investigators examine whether fatigue could have been a contributing factor.",
+  "Each source offers a different perspective. When the records are aligned and corroborated, they may help investigators identify how the event developed, where safeguards were ineffective and which corrective actions merit consideration. Any gaps or uncertainties should remain visible in the findings.",
+  "Data and maritime expertise belong together",
+  "Data analytics can reveal relationships that may otherwise go unnoticed. It cannot replace the operational knowledge, independent judgement and professional expertise required to interpret them responsibly. The ABC framework is an explanatory tool for thinking about the process, not a substitute for the applicable investigation standards or the work of a competent investigation authority.",
+  "Ultimately, the value of a marine safety investigation is not measured only by how well it explains the last accident, but by how effectively its lessons help prevent the next one. That is how we move from data to safer seas."
+];
