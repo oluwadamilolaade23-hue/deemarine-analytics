@@ -65,6 +65,7 @@ import {
 import { Link } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
 import { BlueDataInterestForm, MembershipTrack } from "@/components/BlueDataInterestForm";
+import { BlueDataFellowsShowcase } from "@/components/BlueDataFellowsShowcase";
 
 const projectLabs = [
   { name: "Fleet Intelligence Lab", icon: Ship, desc: "Vessel tracking, fleet optimization, and performance analytics" },
@@ -156,17 +157,6 @@ const memberJourneySteps = [
   { step: "Earn Recognition", icon: Trophy, desc: "Receive certificates and formal acknowledgment" },
   { step: "Become a Contributor", icon: Star, desc: "Transition from participant to active contributor and mentor" },
   { step: "Join Future Projects", icon: Repeat, desc: "Continue growing with new challenges and opportunities" },
-];
-
-const showcaseCategories = [
-  { icon: BarChart3, title: "Interactive Dashboards", desc: "Real-time maritime operational dashboards" },
-  { icon: BookOpen, title: "Research Papers", desc: "Peer-reviewed maritime analytics research" },
-  { icon: Zap, title: "Power BI Reports", desc: "Professional business intelligence reports" },
-  { icon: Brain, title: "AI Solutions", desc: "Machine learning models for maritime operations" },
-  { icon: TrendingUp, title: "Predictive Models", desc: "Forecasting and predictive analytics solutions" },
-  { icon: FileText, title: "Case Studies", desc: "In-depth analyses of maritime data challenges" },
-  { icon: Briefcase, title: "Client Projects", desc: "Solutions delivered to industry partners" },
-  { icon: Sparkles, title: "Future Publications", desc: "Upcoming research and innovation outputs" },
 ];
 
 const communityFeatures = [
@@ -268,12 +258,12 @@ export default function Internship() {
       </div>
       <HeroSection />
       <WhatIsSection />
+      <BlueDataFellowsShowcase />
       <ProjectLabsSection />
       <MemberJourneySection />
       <MembershipTracksSection onSelectTrack={setSelectedTrack} />
       <WhatMembersGainSection />
       <WhoCanJoinSection />
-      <ProjectShowcaseSection />
       <CommunitySection />
       <BlueDataInterestForm selectedTrack={selectedTrack} onTrackChange={setSelectedTrack} />
       <FAQSection />
@@ -329,7 +319,7 @@ function HeroSection() {
               <a href="#join">Express interest for 2027</a>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-blue-400 text-blue-300 hover:bg-blue-500/20 hover:text-white cursor-pointer text-lg px-8 py-6">
-              <a href="#project-labs">Explore Projects</a>
+              <a href="#project-showcase">See Fellows’ Work</a>
             </Button>
           </div>
         </div>
@@ -574,39 +564,6 @@ function WhoCanJoinSection() {
               </CardContent>
             </Card>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ProjectShowcaseSection() {
-  return (
-    <section className="section-padding bg-white">
-      <div className="container-max">
-        <div className="text-center mb-12">
-          <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100 mb-4">Project Showcase</Badge>
-          <h2 className="text-slate-900">What Members Build</h2>
-          <p className="text-slate-600 mt-4 max-w-2xl mx-auto">
-            A premium gallery of completed BlueData Hub projects — dashboards, research, AI solutions, and more.
-          </p>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {showcaseCategories.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Card key={item.title} className="border-0 shadow-sm hover:shadow-md transition-all duration-300 group bg-gradient-to-br from-slate-50 to-white">
-                <CardContent className="p-6 space-y-3 text-center">
-                  <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mx-auto group-hover:bg-blue-200 transition-colors">
-                    <Icon className="h-7 w-7 text-blue-600" />
-                  </div>
-                  <h4 className="font-semibold text-slate-900">{item.title}</h4>
-                  <p className="text-slate-500 text-sm">{item.desc}</p>
-                  <Badge variant="outline" className="text-xs text-slate-400">Coming Soon</Badge>
-                </CardContent>
-              </Card>
-            );
-          })}
         </div>
       </div>
     </section>
