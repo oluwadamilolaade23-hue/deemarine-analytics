@@ -64,6 +64,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
+import { BlueDataInterestForm, MembershipTrack } from "@/components/BlueDataInterestForm";
 
 const projectLabs = [
   { name: "Fleet Intelligence Lab", icon: Ship, desc: "Vessel tracking, fleet optimization, and performance analytics" },
@@ -257,10 +258,11 @@ const initialFormData: RegistrationData = {
 };
 
 export default function Internship() {
+  const [selectedTrack, setSelectedTrack] = useState<MembershipTrack | undefined>();
   return (
     <div>
       <div className="bg-slate-800 text-center py-2 px-4 flex items-center justify-center gap-4">
-        <p className="text-blue-300 text-sm font-medium tracking-wide">Applications Closed • Thank you for your interest</p>
+        <a href="#join" className="text-blue-300 text-sm font-medium tracking-wide hover:underline">2027 Expressions of interest</a>
         <span className="text-slate-500">|</span>
         <a href="https://institute.deemarineanalytics.ca/portal" className="text-cyan-400 text-sm font-semibold hover:text-cyan-300 transition-colors">Enter BlueData Hub Portal →</a>
       </div>
@@ -268,12 +270,12 @@ export default function Internship() {
       <WhatIsSection />
       <ProjectLabsSection />
       <MemberJourneySection />
-      <MembershipTracksSection />
+      <MembershipTracksSection onSelectTrack={setSelectedTrack} />
       <WhatMembersGainSection />
       <WhoCanJoinSection />
       <ProjectShowcaseSection />
       <CommunitySection />
-      <RegistrationSection />
+      <BlueDataInterestForm selectedTrack={selectedTrack} onTrackChange={setSelectedTrack} />
       <FAQSection />
       <ContactSection />
     </div>
@@ -323,8 +325,8 @@ function HeroSection() {
                 Enter BlueData Hub Portal
               </a>
             </Button>
-            <Button size="lg" disabled className="bg-slate-500/50 text-slate-300 cursor-not-allowed text-lg px-8 py-6">
-              Applications Closed
+            <Button asChild size="lg" className="bg-cyan-600 hover:bg-cyan-500 text-white text-lg px-8 py-6">
+              <a href="#join">Express interest for 2027</a>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-blue-400 text-blue-300 hover:bg-blue-500/20 hover:text-white cursor-pointer text-lg px-8 py-6">
               <a href="#project-labs">Explore Projects</a>
@@ -463,7 +465,7 @@ function MemberJourneySection() {
   );
 }
 
-function MembershipTracksSection() {
+function MembershipTracksSection({onSelectTrack}: {onSelectTrack: (track: MembershipTrack) => void}) {
   return (
     <section className="section-padding bg-slate-50">
       <div className="container-max">
@@ -497,6 +499,9 @@ function MembershipTracksSection() {
                       </li>
                     ))}
                   </ul>
+                  <Button asChild variant="outline" size="sm" className="w-full border-blue-200 text-blue-700 hover:bg-blue-50">
+                    <a href="#join" onClick={()=>onSelectTrack(track.name as MembershipTrack)}>Choose {track.name}</a>
+                  </Button>
                 </CardContent>
               </Card>
             );
