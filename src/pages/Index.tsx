@@ -1,13 +1,11 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import HeroAnimation from "@/components/HeroAnimation";
+import MaritimeFilmHero from "@/components/MaritimeFilmHero";
 import {
   BarChart3,
   Ship,
   GraduationCap,
-  Globe,
-  Anchor,
   Leaf,
   ArrowRight,
 } from "lucide-react";
@@ -34,38 +32,7 @@ const paths = [
 export default function Index() {
   return (
     <div>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[#0f2744] text-white">
-        <div className="absolute inset-0 hero-gradient-shift" />
-        <div className="container-max section-padding relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8 hero-animate-in">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/20 rounded-full border border-blue-400/30">
-                <Globe className="h-4 w-4 text-blue-400" />
-                <span className="text-blue-300 text-sm font-medium">Sea to Screen</span>
-              </div>
-              <h1 className="text-white leading-tight">
-                Maritime Decisions<br />
-                <span className="text-blue-400">Powered by Data</span>
-              </h1>
-              <p className="text-slate-300 text-lg md:text-xl leading-relaxed max-w-xl">
-                DeeMarine Analytics helps port and fleet teams make better use of their operations data and helps maritime professionals build practical analytics skills.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
-                  <Link to="/#for-port-and-fleet-teams">For Port &amp; Fleet Teams</Link>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="border-blue-300 bg-transparent text-white hover:bg-white hover:text-slate-900">
-                  <Link to="/#for-maritime-professionals">For Maritime Professionals</Link>
-                </Button>
-              </div>
-            </div>
-            <div className="hero-dashboard-fade">
-              <HeroAnimation />
-            </div>
-          </div>
-        </div>
-      </section>
+      <MaritimeFilmHero />
 
       <section className="section-padding bg-white" aria-labelledby="find-your-path">
         <div className="container-max">

@@ -4,6 +4,11 @@ import { motion } from "framer-motion";
 function useCountUp(target: number, duration = 2000, delay = 0): number {
   const [value, setValue] = useState(0);
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setValue(target);
+      return;
+    }
+    let frame = 0;
     const timer = setTimeout(() => {
       const startTime = performance.now();
       const tick = (now: number) => {
@@ -11,11 +16,11 @@ function useCountUp(target: number, duration = 2000, delay = 0): number {
         const progress = Math.min(elapsed / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         setValue(Math.round(target * eased * 10) / 10);
-        if (progress < 1) requestAnimationFrame(tick);
+        if (progress < 1) frame = requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
     }, delay);
-    return () => clearTimeout(timer);
+    return () => { clearTimeout(timer); cancelAnimationFrame(frame); };
   }, [target, duration, delay]);
   return value;
 }
@@ -53,8 +58,8 @@ function MetricCard({
 }) {
   return (
     <div className="px-2.5 py-2 rounded-lg bg-[#0d1f3c]/80 border border-blue-900/30">
-      <div className="text-[8px] text-slate-500 uppercase tracking-wider font-semibold">{label}</div>
-      <div className="flex items-baseline gap-1 mt-0.5">
+      <div className="text-[9px] text-slate-300 uppercase tracking-wider font-semibold">{label}</div>
+      <div className="flex flex-wrap items-baseline gap-x-1 gap-y-0.5 mt-0.5">
         <span className="text-sm font-bold" style={{ color }}>{value}</span>
         {unit && <span className="text-[9px] text-slate-400">{unit}</span>}
         {trend && (
@@ -88,7 +93,7 @@ function MiniLineChart() {
       <path d={areaD} fill="url(#chartAreaGrad)" opacity="0.3" className="hero-chart-area" />
       <path d={pathD} fill="none" stroke="#3b82f6" strokeWidth="1.5" className="hero-chart-line" />
       <circle cx={w - pad} cy={h - pad - ((data[data.length - 1] - minVal) / range) * (h - 2 * pad)}
-        r="2.5" fill="#60a5fa" className="hero-pulse-dot" />
+        r="2.5" fill="#60a5fa"  />
       <defs>
         <linearGradient id="chartAreaGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.4" />
@@ -115,14 +120,14 @@ function MiniWorldMap() {
       ))}
       {routes.map(([from, to], i) => (
         <line key={`r${i}`} x1={ports[from].x} y1={ports[from].y} x2={ports[to].x} y2={ports[to].y}
-          stroke="#2563eb" strokeWidth="0.6" className="hero-route-line" opacity="0.4" />
+          stroke="#2563eb" strokeWidth="0.6"  opacity="0.4" />
       ))}
       {ports.map((port, i) => (
         <g key={`p${i}`}>
           <circle cx={port.x} cy={port.y} r="5" fill="#2563eb" opacity="0.12"
-            className="hero-radar-pulse" style={{ animationDelay: `${i * 0.3}s` }} />
+             />
           <circle cx={port.x} cy={port.y} r="1.5" fill="#60a5fa"
-            className="hero-pulse-dot" style={{ animationDelay: `${i * 0.2}s` }} />
+             style={{ animationDelay: `${i * 0.2}s` }} />
         </g>
       ))}
     </svg>
@@ -417,8 +422,8 @@ export default function HeroAnimation() {
           </div>
           <div className="flex items-center gap-2">
             <span className="text-[8px] text-slate-500 italic">Sea to Screen Intelligence</span>
-            <div className="w-2 h-2 rounded-full bg-emerald-400 hero-blink" />
-            <span className="text-[8px] text-emerald-400 font-semibold">LIVE</span>
+            <div className="w-2 h-2 rounded-full bg-amber-300" />
+            <span className="text-[8px] text-amber-300 font-semibold">DEMO</span>
           </div>
         </div>
 
@@ -443,7 +448,7 @@ export default function HeroAnimation() {
 
           {/* Voyage Performance Chart */}
           <div className="col-span-2 rounded-lg bg-[#0d1f3c]/60 border border-blue-900/20 p-2.5">
-            <div className="text-[8px] text-slate-500 uppercase tracking-wider font-semibold mb-1">Voyage Performance</div>
+            <div className="text-[9px] text-slate-300 uppercase tracking-wider font-semibold mb-1">Voyage Performance</div>
             <MiniLineChart />
           </div>
 
@@ -455,7 +460,7 @@ export default function HeroAnimation() {
 
           {/* Global Routes Map */}
           <div className="col-span-2 rounded-lg bg-[#0d1f3c]/60 border border-blue-900/20 p-2.5">
-            <div className="text-[8px] text-slate-500 uppercase tracking-wider font-semibold mb-1">Global Routes</div>
+            <div className="text-[9px] text-slate-300 uppercase tracking-wider font-semibold mb-1">Global Routes</div>
             <MiniWorldMap />
           </div>
 
@@ -463,7 +468,7 @@ export default function HeroAnimation() {
           <div className="flex flex-col gap-1.5">
             <MetricCard label="Active Vessels" value={vessels} color="#60a5fa" />
             <div className="px-2.5 py-2 rounded-lg bg-[#0d1f3c]/80 border border-blue-900/30">
-              <div className="text-[8px] text-slate-500 uppercase tracking-wider font-semibold">Compliance Status</div>
+              <div className="text-[9px] text-slate-300 uppercase tracking-wider font-semibold">Compliance Status</div>
               <div className="flex flex-col gap-0.5 mt-1">
                 <div className="flex items-center gap-1.5">
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -495,5 +500,95 @@ export default function HeroAnimation() {
       {/* Shimmer overlay */}
       <div className="absolute inset-0 pointer-events-none hero-shimmer rounded-2xl" />
     </motion.div>
+  );
+}
+// The original Navigator cards, rendered without the old illustrated seascape.
+// Metrics are illustrative, not connected to vessel telemetry.
+export function NavigatorDashboardPreview() {
+  const fleetEff = useCountUp(94.2, 1400, 0);
+  const compliance = useCountUp(92, 1400, 0);
+  const fuel = useCountUp(14.6, 1200, 0);
+  const carbon = useCountUp(265, 1200, 0);
+  const portTurn = useCountUp(18.5, 1200, 0);
+  const vessels = useCountUp(24, 1000, 0);
+  const eevi = useCountUp(8.2, 1200, 0);
+  return (
+    <div aria-label="Navigator dashboard preview, example data" className="overflow-hidden rounded-2xl border border-blue-300/35 bg-[#071629]/95 shadow-2xl shadow-black/30">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-900/80 bg-[#0a1e36] px-3 py-3 sm:px-4">
+        <div className="flex items-center gap-2.5">
+          <div className="flex gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-red-500/70"/>
+            <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/70"/>
+            <span className="h-2.5 w-2.5 rounded-full bg-green-500/70"/>
+          </div>
+          <span className="text-sm font-bold text-blue-300">DeeMarine Navigator</span>
+        </div>
+        <span className="rounded-full border border-amber-300/40 bg-amber-400/10 px-2 py-1 text-[10px] font-bold tracking-wide text-amber-200">SAMPLE DATA</span>
+      </div>
+        {/* Widget Grid */}
+        <div className="p-2.5 sm:p-3 grid grid-cols-3 gap-2 auto-rows-min">
+          {/* Fleet Efficiency Gauge */}
+          <div className="flex flex-col items-center justify-center rounded-lg bg-[#0d1f3c]/60 border border-blue-900/20 p-2.5">
+            <CircularGauge value={fleetEff} label="Fleet Efficiency" color="#3b82f6" />
+          </div>
+
+          {/* Metrics column */}
+          <div className="min-w-0 flex flex-col gap-1.5">
+            <MetricCard label="Fuel Consumption" value={fuel} unit="MT/day" trend="2.3%" trendUp={false} />
+            <MetricCard label="CII Rating" value="A" color="#22c55e" />
+            <MetricCard label="EEOI" value={eevi} unit="gCO2/t.nm" trend="1.8%" trendUp={false} color="#60a5fa" />
+          </div>
+
+          {/* Compliance Gauge */}
+          <div className="flex flex-col items-center justify-center rounded-lg bg-[#0d1f3c]/60 border border-blue-900/20 p-2.5">
+            <CircularGauge value={compliance} label="Compliance" color="#22c55e" />
+          </div>
+
+          {/* Voyage Performance Chart */}
+          <div className="col-span-2 rounded-lg bg-[#0d1f3c]/60 border border-blue-900/20 p-2.5">
+            <div className="text-[9px] text-slate-300 uppercase tracking-wider font-semibold mb-1">Voyage Performance</div>
+            <MiniLineChart />
+          </div>
+
+          {/* Port + Carbon */}
+          <div className="min-w-0 flex flex-col gap-1.5">
+            <MetricCard label="Port Turnaround" value={portTurn} unit="h" trend="12%" trendUp={false} color="#60a5fa" />
+            <MetricCard label="Carbon Emissions" value={carbon} unit="MT/day" trend="5.1%" trendUp={false} color="#f59e0b" />
+          </div>
+
+          {/* Global Routes Map */}
+          <div className="col-span-2 rounded-lg bg-[#0d1f3c]/60 border border-blue-900/20 p-2.5">
+            <div className="text-[9px] text-slate-300 uppercase tracking-wider font-semibold mb-1">Global Routes</div>
+            <MiniWorldMap />
+          </div>
+
+          {/* Status + Active Vessels */}
+          <div className="min-w-0 flex flex-col gap-1.5">
+            <MetricCard label="Active Vessels" value={vessels} color="#60a5fa" />
+            <div className="px-2.5 py-2 rounded-lg bg-[#0d1f3c]/80 border border-blue-900/30">
+              <div className="text-[9px] text-slate-300 uppercase tracking-wider font-semibold">Compliance Status</div>
+              <div className="flex flex-col gap-0.5 mt-1">
+                <div className="flex items-center gap-1.5">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span className="text-[9px] text-slate-300">Weather: Clear</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span className="text-[9px] text-slate-300">Maintenance: Optimal</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span className="text-[9px] text-slate-300">Compliance: Active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-blue-900/70 px-3 py-2.5 text-[10px] text-slate-300 sm:px-4">
+        <span>Illustrative dashboard · Not live vessel data</span>
+        <span className="font-semibold text-blue-300">Sea to Screen</span>
+      </div>
+    </div>
   );
 }
