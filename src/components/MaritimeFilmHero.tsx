@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BarChart3, Database, GraduationCap, Pause, Play, Ship } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
+import { NavigatorDashboardPreview } from "@/components/HeroAnimation";
 import { Button } from "@/components/ui/button";
 
 const scenes = [
@@ -72,14 +73,14 @@ export default function MaritimeFilmHero() {
       {!hasFailed && <button type="button" onClick={togglePlayback} aria-label={playing ? "Pause homepage film on mobile" : "Play homepage film on mobile"} className="absolute right-5 top-4 z-20 inline-flex min-h-10 items-center gap-2 rounded-md border border-white/40 bg-[#06162c]/75 px-3 text-xs font-semibold text-white hover:bg-white/20 lg:hidden">
         {playing ? <><Pause className="h-4 w-4" />Pause film</> : <><Play className="h-4 w-4" />Play film</>}
       </button>}
-      <div className="container-max relative px-5 pt-16 pb-10 sm:px-8 md:pt-24 lg:px-8 lg:pt-32 lg:pb-16">
-        <div className="grid gap-10 lg:grid-cols-[1.17fr_0.83fr] lg:items-end lg:min-h-[430px]">
+      <div className="container-max relative px-5 pt-16 pb-10 sm:px-8 md:pt-24 lg:px-8 lg:pt-20 lg:pb-12">
+        <div className="grid gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:min-h-[430px]">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-3 rounded-full border border-cyan-200/40 bg-[#0b233d]/60 px-4 py-2 text-xs font-bold uppercase tracking-[0.19em] text-cyan-100">
               <span className="h-2 w-2 rounded-full bg-cyan-300" aria-hidden="true" />
               Sea to Screen
             </div>
-            <h1 id="hero-heading" className="mt-7 text-[2.7rem] font-bold leading-[1.04] tracking-[-0.055em] text-white sm:text-6xl xl:text-[4.65rem]">
+            <h1 id="hero-heading" className="mt-7 text-[2.7rem] font-bold leading-[1.04] tracking-[-0.055em] text-white sm:text-6xl xl:text-[4.2rem]">
               Maritime Decisions<br className="hidden sm:block" /> <span className="text-cyan-200">Powered by Data.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-slate-100 sm:text-xl sm:leading-8">
@@ -94,19 +95,11 @@ export default function MaritimeFilmHero() {
               </Button>
             </div>
           </div>
-          <div className="lg:ml-auto lg:w-full lg:max-w-[340px]">
-            <div className="rounded-2xl border border-white/20 bg-[#071a32]/90 p-5 shadow-2xl sm:p-6">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-200">From sea to screen</span>
-                <Ship className="h-5 w-5 text-cyan-200" aria-hidden="true" />
-              </div>
-              <p className="mt-3 text-xl font-semibold leading-snug text-white">Practical intelligence, not just dashboards.</p>
-              <div className="mt-5 space-y-4">
-                <div className="flex gap-3"><Database className="h-5 w-5 shrink-0 text-cyan-200" aria-hidden="true" /><div><p className="text-sm font-semibold text-white">Collect operational data</p><p className="mt-0.5 text-xs leading-5 text-slate-300">Vessel, port, fuel and machinery records</p></div></div>
-                <div className="flex gap-3"><BarChart3 className="h-5 w-5 shrink-0 text-cyan-200" aria-hidden="true" /><div><p className="text-sm font-semibold text-white">Analyse and understand</p><p className="mt-0.5 text-xs leading-5 text-slate-300">Performance, emissions and reliability trends</p></div></div>
-                <div className="flex gap-3"><GraduationCap className="h-5 w-5 shrink-0 text-cyan-200" aria-hidden="true" /><div><p className="text-sm font-semibold text-white">Develop skills and act</p><p className="mt-0.5 text-xs leading-5 text-slate-300">Training, applied projects and advisory</p></div></div>
-              </div>
-            </div>
+          <div className="min-w-0 lg:ml-auto lg:w-full lg:max-w-[565px]">
+            <NavigatorDashboardPreview />
+            <Link to="/navigator" className="mt-3 inline-flex items-center gap-2 rounded-md bg-[#06162c]/75 px-3 py-2 text-sm font-semibold text-cyan-100 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
+              Explore DeeMarine Navigator <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
         <div className="mt-12 grid gap-5 border-t border-white/20 pt-6 lg:grid-cols-[1fr_auto] lg:items-center">
