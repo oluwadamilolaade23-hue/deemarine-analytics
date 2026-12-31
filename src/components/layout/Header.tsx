@@ -6,7 +6,13 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, LogIn, ChevronDown } from "lucide-react";
 
-const navigation = [
+// The learning platform (DMA Institute) is a separate app on its own domain.
+const INSTITUTE_URL = "https://institute.deemarineanalytics.ca";
+
+type NavItem = { name: string; href: string; external?: boolean };
+type NavGroup = { name: string; items: NavItem[] };
+
+const navigation: NavGroup[] = [
   { name: "For Port & Fleet Teams", items: [
     { name: "DeeMarine Navigator", href: "/navigator" },
     { name: "DeeMarine Advisory (Consulting)", href: "/services" },
@@ -17,6 +23,10 @@ const navigation = [
     { name: "BlueData Hub (Fellowship)", href: "/dma-bluedata-hub" },
     { name: "Practice Analytics", href: "/practice-analytics" },
     { name: "Community", href: "/community" },
+  ] },
+  { name: "Learner", items: [
+    { name: "DMA Institute", href: INSTITUTE_URL, external: true },
+    { name: "BlueData Hub", href: "/dma-bluedata-hub" },
   ] },
   { name: "Resources", items: [
     { name: "Maritime Intelligence", href: "/maritime-intelligence" },
@@ -55,18 +65,22 @@ export function Header() {
               <DropdownMenuContent align="start" className="w-64">
                 {group.items.map((item) => (
                   <DropdownMenuItem key={item.href} asChild>
-                    <Link to={item.href} aria-current={location.pathname === item.href ? "page" : undefined} className={location.pathname === item.href ? "text-blue-600 bg-blue-50" : ""}>{item.name}</Link>
+                    {item.external ? (
+                      <a href={item.href} target="_blank" rel="noopener noreferrer">{item.name}</a>
+                    ) : (
+                      <Link to={item.href} aria-current={location.pathname === item.href ? "page" : undefined} className={location.pathname === item.href ? "text-blue-600 bg-blue-50" : ""}>{item.name}</Link>
+                    )}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
           ))}
         </nav>
-        {/* Portal Login Button */}
-        <a href="https://institute.deemarineanalytics.ca/portal" className="hidden lg:flex items-center gap-2 ml-2 px-4 py-2 text-sm font-semibold rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors duration-200 whitespace-nowrap">
+        {/* Portal Login Button — BlueData Hub's own fellow portal */}
+        <Link to="/portal/login" className="hidden lg:flex items-center gap-2 ml-2 px-4 py-2 text-sm font-semibold rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors duration-200 whitespace-nowrap">
           <LogIn className="h-4 w-4" />
           BlueData Hub Login
-        </a>
+        </Link>
 
         {/* Mobile Navigation */}
         <Sheet open={open} onOpenChange={setOpen}>
@@ -85,18 +99,22 @@ export function Header() {
                     <AccordionItem key={group.name} value={group.name}>
                       <AccordionTrigger className="text-base text-slate-700 hover:text-blue-600 hover:no-underline">{group.name}</AccordionTrigger>
                       <AccordionContent>
-                        {group.items.map((item) => (
-                          <Link key={item.href} to={item.href} onClick={() => setOpen(false)} aria-current={location.pathname === item.href ? "page" : undefined} className={`block px-4 py-3 text-sm font-medium rounded-md ${location.pathname === item.href ? "text-blue-600 bg-blue-50" : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"}`}>{item.name}</Link>
-                        ))}
+                        {group.items.map((item) =>
+                          item.external ? (
+                            <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="block px-4 py-3 text-sm font-medium rounded-md text-slate-700 hover:text-blue-600 hover:bg-slate-50">{item.name}</a>
+                          ) : (
+                            <Link key={item.href} to={item.href} onClick={() => setOpen(false)} aria-current={location.pathname === item.href ? "page" : undefined} className={`block px-4 py-3 text-sm font-medium rounded-md ${location.pathname === item.href ? "text-blue-600 bg-blue-50" : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"}`}>{item.name}</Link>
+                          )
+                        )}
                       </AccordionContent>
                     </AccordionItem>
                   ))}
                 </Accordion>
               </nav>
-              <a href="https://institute.deemarineanalytics.ca/portal" onClick={() => setOpen(false)} className="flex items-center gap-2 px-4 py-3 text-base font-semibold rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors duration-200 cursor-pointer mt-2">
+              <Link to="/portal/login" onClick={() => setOpen(false)} className="flex items-center gap-2 px-4 py-3 text-base font-semibold rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors duration-200 cursor-pointer mt-2">
                 <LogIn className="h-4 w-4" />
                 BlueData Hub Login
-              </a>
+              </Link>
             </div>
           </SheetContent>
         </Sheet>

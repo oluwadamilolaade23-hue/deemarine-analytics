@@ -47,28 +47,6 @@ function PortalRoutes() {
   );
 }
 
-function RedirectToNewPortal() {
-  useEffect(() => {
-    window.location.replace("https://institute.deemarineanalytics.ca/portal");
-  }, []);
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0a1628] text-white">
-      <div className="text-center space-y-4 p-8">
-        <p className="text-xl font-medium text-blue-200">Redirecting to BlueData Hub Portal...</p>
-        <p className="text-slate-400 text-sm">Please wait while we transfer you to the operational portal.</p>
-        <div className="pt-2">
-          <a
-            href="https://institute.deemarineanalytics.ca/portal"
-            className="inline-block px-5 py-2.5 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors shadow-md"
-          >
-            Click here if not redirected automatically
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // Reset each destination page while preserving links to specific sections.
 function RouteScrollReset() {
   const { pathname, hash } = useLocation();
@@ -143,17 +121,37 @@ function App() {
       <RouteScrollReset />
       <div className="min-h-screen flex flex-col">
         <Routes>
-          {/* BlueData Hub Fellow Portal redirect to operational staging portal */}
-          <Route path="/portal/login" element={<RedirectToNewPortal />} />
-          {/* Portal admin */}
+          {/* BlueData Hub Fellow Portal (its own login + authenticated area) */}
+          <Route path="/portal/login" element={
+            <PortalAuthProvider>
+              <PortalLogin />
+            </PortalAuthProvider>
+          } />
           <Route path="/portal/admin" element={
             <PortalAuthProvider>
               <PortalAdmin />
             </PortalAuthProvider>
           } />
-          {/* Legacy portal routes redirect */}
-          <Route path="/portal" element={<RedirectToNewPortal />} />
-          <Route path="/portal/*" element={<RedirectToNewPortal />} />
+          <Route path="/portal" element={
+            <PortalAuthProvider>
+              <PortalRoutes />
+            </PortalAuthProvider>
+          }>
+            <Route index element={<PortalDashboard />} />
+            <Route path="project-lab" element={<PortalProjectLab />} />
+            <Route path="team" element={<PortalTeam />} />
+            <Route path="assignments" element={<PortalAssignments />} />
+            <Route path="learning" element={<PortalLearning />} />
+            <Route path="sessions" element={<PortalSessions />} />
+            <Route path="skill-passport" element={<PortalSkillPassport />} />
+            <Route path="portfolio" element={<PortalPortfolio />} />
+            <Route path="programme" element={<PortalProgramme />} />
+            <Route path="progress" element={<PortalProgress />} />
+            <Route path="resources" element={<PortalResources />} />
+            <Route path="announcements" element={<PortalAnnouncements />} />
+            <Route path="support" element={<PortalSupport />} />
+            <Route path="profile" element={<PortalProfile />} />
+          </Route>
 
           {/* Main site routes (with header/footer) */}
           <Route path="/*" element={
